@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cmsc335-final-project-uzv3.onrender.com/sitemap.xml
