@@ -5,6 +5,13 @@ const listingsRouter = require("./routes/listings");
 const buildingsRouter = require("./routes/buildings");
 
 const app = express();
+app.disable("x-powered-by");
+app.use((_req, res, next) => {
+  res.set("X-Content-Type-Options", "nosniff");
+  res.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.set("Content-Security-Policy", "base-uri 'self'; object-src 'none'");
+  next();
+});
 
 const mongoUri = process.env.MONGO_CONNECTION_STRING || "mongodb://localhost:27017/terrapin-marketplace";
 console.log("Connecting to:", mongoUri.replace(/:\/\/[^@]+@/, "://<credentials>@"));
